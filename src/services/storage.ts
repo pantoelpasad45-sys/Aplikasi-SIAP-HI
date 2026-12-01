@@ -82,6 +82,9 @@ const INITIAL_QUOTA_CONFIG: ServiceQuotaConfig = {
 
 const SESSION_KEYS: string[] = [STORAGE_KEYS.CURRENT_USER, STORAGE_KEYS.ADMIN_SESSION];
 
+/** Nama event internal yang dipancarkan setiap cache data layanan selesai dimuat ulang. */
+export const DATA_REFRESH_EVENT = 'siaphi:data-refreshed';
+
 const cache: Record<string, unknown> = {};
 let hydrated = false;
 let hasSeeded = false;
@@ -169,18 +172,20 @@ async function syncRecords(kind: RecordKind, items: SyncableRecord[]): Promise<v
     updated_at: new Date().toISOString(),
   }));
 
-  if (rows.length > 0) {
-    const { error } = await supabase.from('service_records').upsert(rows, { onConflict: 'id' });
-    if (error) throw error;
-  }
+  if (rows.length === 0) return;
 
-  const ids = rows.map((row) => row.id);
-  let query = supabase.from('service_records').delete().eq('kind', kind);
-  if (ids.length > 0) {
-    query = query.not('id', 'in', `(${ids.join(',')})`);
+  const { error } = await supabase.from('service_records').upsert(rows, { onConflict: 'id' });
+  if (error) throw error;
+}
+
+/** Menghapus satu catatan di server secara eksplisit (dipakai saat arsip dihapus). */
+async function deleteRecordFromServer(id: string): Promise<void> {
+  try {
+    const { error } = await supabase.from('service_records').delete().eq('id', id);
+    if (error) throw error;
+  } catch (e) {
+    console.error('Gagal menghapus catatan dari server:', id, e);
   }
-  const { error: deleteError } = await query;
-  if (deleteError) throw deleteError;
 }
 
 async function syncAccounts(accounts: AdminAccount[]): Promise<void> {
@@ -306,6 +311,9 @@ export async function hydrateStorage(allowSeed = true): Promise<void> {
 export async function refreshStorage(): Promise<void> {
   hydrated = false;
   await hydrateStorage(false);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(DATA_REFRESH_EVENT));
+  }
 }
 
 /** Berlangganan perubahan data dari browser/perangkat lain. */
@@ -802,6 +810,7 @@ export const SiapHiStorage = {
 
     const filtered = list.filter((d) => d.id !== id);
     this.saveDocuments(filtered);
+    void deleteRecordFromServer(id);
     this.addAuditLog({
       actorName,
       actorNip: '-',
@@ -819,6 +828,7 @@ export const SiapHiStorage = {
 
     const filtered = list.filter((d) => d.id !== id);
     this.saveDisputes(filtered);
+    void deleteRecordFromServer(id);
     this.addAuditLog({
       actorName,
       actorNip: '-',

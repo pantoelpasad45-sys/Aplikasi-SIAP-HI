@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   BarChart3,
   Building2,
@@ -30,6 +30,7 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { SiapHiStorage } from '@/services/storage';
+import { useDataRefresh } from '@/hooks/use-data-refresh';
 import { toast } from 'sonner';
 import type { DisputeApplication, DocumentApplication, SubmissionStatus } from '@/types/siap-hi';
 
@@ -98,6 +99,9 @@ const EmptyChart: React.FC<{ message: string }> = ({ message }) => (
 );
 
 export const ReportsPage: React.FC = () => {
+  const [, setRefreshTick] = useState(0);
+  useDataRefresh(() => setRefreshTick((tick) => tick + 1));
+
   const docs = SiapHiStorage.getDocuments();
   const disputes = SiapHiStorage.getDisputes();
 

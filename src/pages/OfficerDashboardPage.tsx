@@ -68,6 +68,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { toast } from 'sonner';
 import { SiapHiStorage } from '@/services/storage';
+import { useDataRefresh } from '@/hooks/use-data-refresh';
 import { OfficialDocumentModal } from '@/components/common/OfficialDocumentModal';
 import type {
   DocumentApplication,
@@ -164,6 +165,7 @@ export const OfficerDashboardPage: React.FC = () => {
   useEffect(() => {
     loadAll();
   }, []);
+  useDataRefresh(loadAll);
 
   // Filtered lists
   const filteredDocs = documents.filter((d) => {

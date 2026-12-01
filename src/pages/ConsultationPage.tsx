@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { SiapHiStorage } from '@/services/storage';
+import { useDataRefresh } from '@/hooks/use-data-refresh';
 import type { ConsultationTicket } from '@/types/siap-hi';
 
 export const ConsultationPage: React.FC = () => {
@@ -54,6 +55,7 @@ export const ConsultationPage: React.FC = () => {
   useEffect(() => {
     loadData();
   }, []);
+  useDataRefresh(loadData);
 
   const handleSubmitQuestion = (e: React.FormEvent) => {
     e.preventDefault();

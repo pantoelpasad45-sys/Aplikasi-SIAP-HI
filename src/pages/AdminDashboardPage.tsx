@@ -61,6 +61,7 @@ import {
 } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { SiapHiStorage } from '@/services/storage';
+import { useDataRefresh } from '@/hooks/use-data-refresh';
 import type {
   AdminAccount,
   DisputeApplication,
@@ -136,6 +137,7 @@ export const AdminDashboardPage: React.FC = () => {
   useEffect(() => {
     reloadData();
   }, []);
+  useDataRefresh(reloadData);
 
   const handleLogout = () => {
     SiapHiStorage.clearAdminSession();

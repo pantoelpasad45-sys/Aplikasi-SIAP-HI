@@ -66,6 +66,7 @@ import {
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { SiapHiStorage } from '@/services/storage';
+import { useDataRefresh } from '@/hooks/use-data-refresh';
 import { OfficialDocumentModal } from '@/components/common/OfficialDocumentModal';
 import type {
   DocumentApplication,
@@ -411,6 +412,7 @@ export const ApplicantPortalPage: React.FC = () => {
   useEffect(() => {
     loadData();
   }, []);
+  useDataRefresh(loadData);
 
   const handleTabChange = (val: string) => {
     setActiveTab(val);

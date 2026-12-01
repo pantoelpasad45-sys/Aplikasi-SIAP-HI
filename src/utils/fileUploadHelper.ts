@@ -65,7 +65,7 @@ export function downloadAttachedFile(file: AttachedFile): void {
 PEMERINTAH KABUPATEN BANGKA
 DINAS TENAGA KERJA, PERINDUSTRIAN DAN PERDAGANGAN
 SISTEM INFORMASI AKSES PELAYANAN HUBUNGAN INDUSTRIAL (SIAP-HI)
-Alamat: Kompleks Perkantoran Pemerintah Kab. Bangka, Sungailiat
+Alamat: Jl. A. Yani (Jalur Dua), Kel. Parit Padang, Kec. Sungailiat, Kabupaten Bangka, Kepulauan Bangka Belitung 33215
 ================================================================================
 
 ARSIP DOKUMEN PERSYARATAN RESMI

@@ -387,7 +387,7 @@ export const ReportsPage: React.FC = () => {
           Dinas Tenaga Kerja, Perindustrian dan Perdagangan
         </h1>
         <p className="text-[10px] text-muted-foreground">
-          Bidang Hubungan Industrial • Jalan Pemuda No. 12 Sungailiat, Bangka
+          Bidang Hubungan Industrial • Jl. A. Yani (Jalur Dua), Kel. Parit Padang, Kec. Sungailiat, Bangka
         </p>
         <p className="text-[11px] font-bold mt-2 uppercase underline">
           REKAPITULASI PELAYANAN HUBUNGAN INDUSTRIAL TAHUN {selectedYear}

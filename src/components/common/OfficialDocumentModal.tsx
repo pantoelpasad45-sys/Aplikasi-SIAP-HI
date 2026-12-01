@@ -80,10 +80,10 @@ export const OfficialDocumentModal: React.FC<OfficialDocumentModalProps> = ({
                 Dinas Tenaga Kerja, Perindustrian dan Perdagangan
               </h1>
               <p className="text-[11px] font-sans text-muted-foreground mt-0.5">
-                Jalan Pemuda No. 12 Sungailiat, Kabupaten Bangka, Provinsi Kepulauan Bangka Belitung 33215
+                Jl. A. Yani (Jalur Dua), Kel. Parit Padang, Kec. Sungailiat, Kabupaten Bangka, Kepulauan Bangka Belitung 33215
               </p>
               <p className="text-[10px] font-sans text-muted-foreground">
-                Telepon: (0717) 92345 • Laman: disnakerindag.bangkakab.go.id • Pos-el: disnakerindag@bangkakab.go.id
+                Telepon: (0717) 92522 • Laman: disnakerindag.bangkakab.go.id • Pos-el: disnakerindag@bangkakab.go.id
               </p>
             </div>
           </div>

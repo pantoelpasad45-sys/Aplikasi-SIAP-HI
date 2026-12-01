@@ -476,10 +476,10 @@ export const LandingPage: React.FC = () => {
             <Button
               variant="outline"
               className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 text-xs"
-              onClick={() => alert('Call Center Disnakerindag Bangka: (0717) 92345')}
+              onClick={() => alert('Call Center Disnakerindag Bangka: (0717) 92522')}
             >
               <PhoneCall className="w-3.5 h-3.5 mr-1.5" />
-              (0717) 92345
+              (0717) 92522
             </Button>
           </div>
         </div>

@@ -437,7 +437,7 @@ export const OfficerDashboardPage: React.FC = () => {
             <CardHeader className="p-5 pb-3 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <CardTitle className="font-display text-lg">
-                  Verifikasi Berkas Peraturan Perusahaan, PKB &amp; LKS Bipartit
+                  Verifikasi Berkas Peraturan Perusahaan, PKWT
                 </CardTitle>
                 <CardDescription className="text-xs">
                   Periksa kelengkapan klausul, terbitkan catatan revisi, atau sahkan Surat Keputusan resmi.

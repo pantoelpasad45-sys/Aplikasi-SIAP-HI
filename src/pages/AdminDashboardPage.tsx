@@ -444,7 +444,7 @@ export const AdminDashboardPage: React.FC = () => {
           </TabsTrigger>
           <TabsTrigger value="documents" className="text-xs">
             <FileCheck2 className="w-3.5 h-3.5 mr-1.5" />
-            Berkas PP/PKB ({documents.length})
+            Berkas PP/PKWT ({documents.length})
           </TabsTrigger>
           <TabsTrigger value="disputes" className="text-xs">
             <Scale className="w-3.5 h-3.5 mr-1.5" />
@@ -475,7 +475,7 @@ export const AdminDashboardPage: React.FC = () => {
               </CardHeader>
               <CardContent className="p-4 pt-1">
                 <div className="font-display text-3xl font-bold text-foreground">{documents.length}</div>
-                <p className="text-[11px] text-muted-foreground mt-1">PP, PKB &amp; LKS Bipartit terdaftar</p>
+                <p className="text-[11px] text-muted-foreground mt-1">PP &amp; PKWT terdaftar</p>
               </CardContent>
             </Card>
 

@@ -10,6 +10,7 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
+  Info,
   FileCheck2,
   Printer,
   Download,
@@ -415,7 +416,7 @@ export const TrackingPage: React.FC = () => {
                           : 'Tidak disebutkan'}
                       </p>
                       <span className="text-muted-foreground">Tuntutan Pokok:</span>
-                      <p className="text-foreground">{disputeResult.claimsRequested}</p>
+                      <p className="text-foreground">{disputeResult.claimsRequested || 'Tidak disebutkan'}</p>
                     </div>
 
                     {/* Assigned Mediator Profile */}
@@ -439,20 +440,27 @@ export const TrackingPage: React.FC = () => {
                   Catatan Perundingan Bipartit &amp; Kronologi
                 </h4>
                 <div className="p-4 rounded-md border border-border bg-card text-xs space-y-2 leading-relaxed">
-                  <div className="flex items-center space-x-2 text-accent font-semibold">
-                    <CheckCircle2 className="w-4 h-4 text-primary" />
-                    <span>Syarat Bipartit UU No. 2/2004 Terpenuhi</span>
-                    <span className="text-muted-foreground font-mono">
-                      (Tanggal: {disputeResult.bipartiteDates?.join(', ') || 'Terlampir'})
-                    </span>
-                  </div>
+                  {disputeResult.bipartiteDates && disputeResult.bipartiteDates.length > 0 ? (
+                    <div className="flex flex-wrap items-center gap-2 text-accent font-semibold">
+                      <CheckCircle2 className="w-4 h-4 text-primary" />
+                      <span>Perundingan Bipartit Telah Dilaksanakan</span>
+                      <span className="text-muted-foreground font-mono">
+                        (Tanggal: {disputeResult.bipartiteDates.join(', ')})
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="flex items-center space-x-2 text-muted-foreground font-semibold">
+                      <Info className="w-4 h-4" />
+                      <span>Perundingan Bipartit Belum Dilaporkan</span>
+                    </div>
+                  )}
                   <p className="text-muted-foreground">
                     <strong className="text-foreground">Hasil Bipartit: </strong>
-                    {disputeResult.bipartiteResultSummary}
+                    {disputeResult.bipartiteResultSummary || 'Belum diisi'}
                   </p>
                   <p className="text-muted-foreground">
                     <strong className="text-foreground">Kronologi Kasus: </strong>
-                    {disputeResult.chronologySummary}
+                    {disputeResult.chronologySummary || 'Belum diisi'}
                   </p>
                 </div>
               </div>

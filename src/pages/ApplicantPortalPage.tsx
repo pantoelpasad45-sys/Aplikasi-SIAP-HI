@@ -501,11 +501,6 @@ export const ApplicantPortalPage: React.FC = () => {
       return;
     }
 
-    if (disputeUploadedFiles.length === 0) {
-      toast.error('Mohon lampirkan minimal 1 dokumen bukti atau risalah perundingan bipartit.');
-      return;
-    }
-
     const newDispute = SiapHiStorage.addDispute({
       serviceCategory: 'DISPUTE',
       disputeType: disputeForm.disputeType as DisputeType,
@@ -521,7 +516,10 @@ export const ApplicantPortalPage: React.FC = () => {
       district: disputeForm.district,
       chronologySummary: disputeForm.chronologySummary,
       bipartiteHeld: disputeForm.bipartiteHeld,
-      bipartiteDates: disputeForm.bipartiteDates.split(',').map((s) => s.trim()),
+      bipartiteDates: disputeForm.bipartiteDates
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
       bipartiteResultSummary: disputeForm.bipartiteResultSummary,
       claimsRequested: disputeForm.claimsRequested,
       financialClaimAmount: Number(disputeForm.financialClaimAmount) || undefined,
@@ -1129,15 +1127,20 @@ export const ApplicantPortalPage: React.FC = () => {
 
                 {/* 3. Bipartite Details & Chronology */}
                 <div className="space-y-4 pt-2 border-t border-border">
-                  <h3 className="font-display font-bold text-sm text-foreground">
-                    Bukti Perundingan Bipartit &amp; Kronologi Kasus
+                  <h3 className="font-display font-bold text-sm text-foreground flex flex-wrap items-center gap-2">
+                    <span>Bukti Perundingan Bipartit &amp; Kronologi Kasus</span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground border border-border rounded px-1.5 py-0.5">
+                      Opsional
+                    </span>
                   </h3>
+                  <p className="text-[11px] text-muted-foreground">
+                    Bagian ini tidak wajib diisi. Lengkapi bila sudah ada perundingan bipartit dan kronologi kejadian.
+                  </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label className="text-xs">Tanggal Pelaksanaan Bipartit *</Label>
+                      <Label className="text-xs">Tanggal Pelaksanaan Bipartit (Opsional)</Label>
                       <Input
-                        required
                         value={disputeForm.bipartiteDates}
                         onChange={(e) => setDisputeForm({ ...disputeForm, bipartiteDates: e.target.value })}
                         placeholder="Contoh: 2026-02-15, 2026-02-28"
@@ -1157,9 +1160,8 @@ export const ApplicantPortalPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-xs">Ringkasan Hasil Perundingan Bipartit (Alasan Deadlock) *</Label>
+                    <Label className="text-xs">Ringkasan Hasil Perundingan Bipartit / Alasan Deadlock (Opsional)</Label>
                     <Textarea
-                      required
                       rows={2}
                       value={disputeForm.bipartiteResultSummary}
                       onChange={(e) => setDisputeForm({ ...disputeForm, bipartiteResultSummary: e.target.value })}
@@ -1169,9 +1171,8 @@ export const ApplicantPortalPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <Label className="text-xs">Kronologi Singkat Perselisihan *</Label>
+                    <Label className="text-xs">Kronologi Singkat Perselisihan (Opsional)</Label>
                     <Textarea
-                      required
                       rows={3}
                       value={disputeForm.chronologySummary}
                       onChange={(e) => setDisputeForm({ ...disputeForm, chronologySummary: e.target.value })}
@@ -1182,9 +1183,8 @@ export const ApplicantPortalPage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label className="text-xs">Tuntutan / Hak yang Dimohonkan *</Label>
+                      <Label className="text-xs">Tuntutan / Hak yang Dimohonkan (Opsional)</Label>
                       <Input
-                        required
                         value={disputeForm.claimsRequested}
                         onChange={(e) => setDisputeForm({ ...disputeForm, claimsRequested: e.target.value })}
                         placeholder="Contoh: Uang pesangon 1x ketentuan, rapel lembur 3 bulan"
@@ -1206,7 +1206,7 @@ export const ApplicantPortalPage: React.FC = () => {
 
                   {/* 4. Dispute Evidence & Bipartite Files Upload */}
                   <FileRequirementsUploader
-                    title="Unggah Berkas Risalah Bipartit & Bukti Pendukung (Wajib UU 2/2004)"
+                    title="Unggah Berkas Risalah Bipartit & Bukti Pendukung (Opsional)"
                     category="DISPUTE"
                     files={disputeUploadedFiles}
                     onAddFiles={(newFiles) => setDisputeUploadedFiles((prev) => [...prev, ...newFiles])}

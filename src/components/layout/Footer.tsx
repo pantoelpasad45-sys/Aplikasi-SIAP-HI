@@ -95,13 +95,11 @@ export const Footer: React.FC = () => {
             <div className="space-y-2 text-xs text-muted-foreground">
               <div className="flex items-start space-x-2">
                 <MapPin className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                <span>
-                  Jl. Pemuda No. 12, Kel. Parit Padang, Kec. Sungailiat, Kabupaten Bangka, Kepulauan Bangka Belitung 33215
-                </span>
+                <span>{"Jl. A. Yani (JAlur Dua), Kel. Parit Padang, Kec. Sungailiat, Kabupaten Bangka, Kepulauan Bangka Belitung 33215"}</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
-                <span>(0717) 92345 / 0812-7890-HI-BANGKA</span>
+                <span>{"(0717) 92522 / 082285854808 -HI-BANGKA"}</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="w-3.5 h-3.5 text-accent shrink-0" />

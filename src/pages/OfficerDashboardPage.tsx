@@ -386,10 +386,7 @@ export const OfficerDashboardPage: React.FC = () => {
       {/* Main Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
         <TabsList className="grid grid-cols-3 max-w-xl">
-          <TabsTrigger value="doc-queue" className="text-xs">
-            <FileText className="w-3.5 h-3.5 mr-1.5" />
-            Antrean Dokumen PP/PKB ({documents.length})
-          </TabsTrigger>
+          <TabsTrigger value="doc-queue" className="text-xs">{"Antrean Dokumen PP/PKWT ( )"}</TabsTrigger>
           <TabsTrigger value="dispute-queue" className="text-xs">
             <Scale className="w-3.5 h-3.5 mr-1.5" />
             Mediasi Perselisihan ({disputes.length})

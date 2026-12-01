@@ -11,7 +11,6 @@ import {
   ArrowRight,
   ShieldCheck,
   Building2,
-  Users2,
   BadgeAlert,
   HelpCircle,
   PhoneCall,
@@ -71,17 +70,12 @@ export const LandingPage: React.FC = () => {
                 <span className="text-accent">Hubungan Industrial</span>
               </h1>
 
-              <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed text-pretty">
-                Layanan Digital SIAP HI untuk Pengesahan PP, Pendaftaran PKB, Pendaftaran/Pencatatan PKWT serta Pengajuan Pengaduan Perselisihan Ketenagakerjaan di Kabupaten Bangka.
-              </p>
+              <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed text-pretty">{"Layanan Digital SIAP HI untuk Pengesahan PP, Pencatatan PKWT serta Pengajuan Pengaduan Perselisihan Ketenagakerjaan di Kabupaten Bangka."}</p>
 
               {/* Action CTAs */}
               <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                 <Button asChild size="lg" className="bg-primary text-primary-foreground font-medium shadow-sm">
-                  <Link to="/applicant-portal?tab=new-doc">
-                    <FileText className="w-4 h-4 mr-2" />
-                    Daftar Dokumen (PP / PKB / LKS / PKWT)
-                  </Link>
+                  <Link to="/applicant-portal?tab=new-doc">{"Daftar Dokumen (PP / PKWT)"}</Link>
                 </Button>
                 <Button asChild size="lg" variant="secondary" className="border border-border">
                   <Link to="/applicant-portal?tab=new-dispute">
@@ -221,7 +215,7 @@ export const LandingPage: React.FC = () => {
           description="Sesuai amanat Undang-Undang Ketenagakerjaan untuk mewujudkan iklim kerja kondusif, harmonis, dinamis, dan berkeadilan bagi pekerja maupun pengusaha."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: Peraturan Perusahaan */}
           <div className="ed-card card-accent-top group border border-border p-6 flex flex-col justify-between hover:border-accent/40">
             <span className="absolute right-5 top-4 font-mono text-[11px] tracking-[0.2em] text-muted-foreground/50">01</span>
@@ -306,50 +300,9 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Card 3: PKB & LKS Bipartit */}
+          {/* Card 3: Penyelesaian Perselisihan */}
           <div className="ed-card card-accent-top group border border-border p-6 flex flex-col justify-between hover:border-accent/40">
             <span className="absolute right-5 top-4 font-mono text-[11px] tracking-[0.2em] text-muted-foreground/50">03</span>
-            <div className="space-y-4">
-              <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-accent">
-                <Users2 className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <Badge variant="outline" className="text-[10px] font-mono mb-1">Kolektif &amp; Bipartit</Badge>
-                <h3 className="font-display font-bold text-lg text-foreground">
-                  Pendaftaran PKB &amp; Pencatatan LKS Bipartit
-                </h3>
-              </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Pencatatan naskah Perjanjian Kerja Bersama hasil perundingan serikat pekerja dengan pengusaha, serta pencatatan kepengurusan forum komunikasi ketenagakerjaan internal (LKS Bipartit).
-              </p>
-              <ul className="text-xs space-y-1 text-muted-foreground pt-2 border-t border-border/60">
-                <li className="flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
-                  <span>Naskah PKB bermeterai &amp; berita acara</span>
-                </li>
-                <li className="flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
-                  <span>SK Pencatatan Serikat Pekerja resmi</span>
-                </li>
-                <li className="flex items-center space-x-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
-                  <span>Struktur Kepengurusan LKS Bipartit</span>
-                </li>
-              </ul>
-            </div>
-            <div className="mt-6 pt-4 border-t border-border">
-              <Button asChild variant="outline" className="w-full text-xs justify-between group">
-                <Link to="/applicant-portal?tab=new-doc&type=PKB">
-                  <span>Daftar PKB / LKS</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          {/* Card 4: Penyelesaian Perselisihan */}
-          <div className="ed-card card-accent-top group border border-border p-6 flex flex-col justify-between hover:border-accent/40">
-            <span className="absolute right-5 top-4 font-mono text-[11px] tracking-[0.2em] text-muted-foreground/50">04</span>
             <div className="space-y-4">
               <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-accent">
                 <Scale className="w-5 h-5" />

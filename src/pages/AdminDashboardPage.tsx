@@ -13,6 +13,7 @@ import {
   Layers,
   Lock,
   LogOut,
+  Paperclip,
   PlusCircle,
   RefreshCw,
   Scale,
@@ -61,6 +62,7 @@ import {
 } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { SiapHiStorage } from '@/services/storage';
+import { downloadAttachedFile } from '@/utils/fileUploadHelper';
 import { useDataRefresh } from '@/hooks/use-data-refresh';
 import type {
   AdminAccount,
@@ -112,6 +114,8 @@ export const AdminDashboardPage: React.FC = () => {
     position: '',
     isActive: true,
   });
+
+  const [disputeFilesTarget, setDisputeFilesTarget] = useState<DisputeApplication | null>(null);
 
   const [deleteConfirmTarget, setDeleteConfirmTarget] = useState<{
     type: 'DOC' | 'DISPUTE' | 'ACCOUNT';
@@ -767,6 +771,15 @@ export const AdminDashboardPage: React.FC = () => {
                             <Button
                               variant="outline"
                               size="sm"
+                              onClick={() => setDisputeFilesTarget(disp)}
+                              className="h-7 text-xs px-2"
+                            >
+                              <Paperclip className="w-3.5 h-3.5 mr-1" />
+                              Berkas ({disp.attachedFiles?.length ?? 0})
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
                               onClick={() => navigate('/officer-panel')}
                               className="h-7 text-xs px-2"
                             >
@@ -793,12 +806,14 @@ export const AdminDashboardPage: React.FC = () => {
                         </td>
                       </tr>
                     ))}
-                                        <tr>
-                        <td colSpan={7} className="py-10 px-4 text-center">
+                    {filteredDisputes.length === 0 && (
+                      <tr>
+                        <td colSpan={6} className="py-10 px-4 text-center">
                           <Scale className="w-6 h-6 mx-auto mb-2 text-muted-foreground/40" />
                           <p className="text-xs text-muted-foreground">Belum ada pengaduan perselisihan yang terdaftar.</p>
                         </td>
                       </tr>
+                    )}
 </tbody>
                 </table>
               </div>
@@ -1352,6 +1367,74 @@ export const AdminDashboardPage: React.FC = () => {
               </Button>
             </DialogFooter>
           </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* DISPUTE ATTACHED FILES DIALOG */}
+      <Dialog open={!!disputeFilesTarget} onOpenChange={(open) => !open && setDisputeFilesTarget(null)}>
+        <DialogContent className="max-w-[calc(100%-2rem)] md:max-w-lg max-h-[90dvh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-display text-lg">Berkas Lampiran Pengaduan</DialogTitle>
+            <DialogDescription className="text-xs">
+              {disputeFilesTarget?.ticketNumber} &middot; {disputeFilesTarget?.reportingPartyName} vs{' '}
+              {disputeFilesTarget?.reportedPartyName}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-2">
+            {(disputeFilesTarget?.attachedFiles?.length ?? 0) === 0 ? (
+              <div className="py-8 text-center border border-dashed border-border rounded-md">
+                <Paperclip className="w-6 h-6 mx-auto mb-2 text-muted-foreground/40" />
+                <p className="text-xs text-muted-foreground">
+                  Pemohon tidak melampirkan berkas pada pengaduan ini.
+                </p>
+              </div>
+            ) : (
+              disputeFilesTarget?.attachedFiles.map((file) => (
+                <div
+                  key={file.id}
+                  className="flex items-center justify-between gap-3 p-3 rounded-md border border-border bg-card"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-foreground truncate">{file.name}</p>
+                    <p className="text-[11px] text-muted-foreground font-mono">
+                      {file.sizeKb} KB &middot; {file.type || 'Dokumen'}
+                    </p>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => downloadAttachedFile(file)}
+                    className="h-7 text-xs px-2 shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5 mr-1" />
+                    Unduh
+                  </Button>
+                </div>
+              ))
+            )}
+          </div>
+
+          <DialogFooter className="pt-2">
+            <Button variant="outline" size="sm" onClick={() => setDisputeFilesTarget(null)}>
+              Tutup
+            </Button>
+            <Button
+              size="sm"
+              disabled={(disputeFilesTarget?.attachedFiles?.length ?? 0) === 0}
+              onClick={() => {
+                const files = disputeFilesTarget?.attachedFiles ?? [];
+                files.forEach((file, index) => {
+                  window.setTimeout(() => downloadAttachedFile(file), index * 400);
+                });
+                toast.success(`${files.length} berkas lampiran sedang diunduh.`);
+              }}
+              className="bg-primary text-primary-foreground font-medium"
+            >
+              <Download className="w-3.5 h-3.5 mr-1.5" />
+              Unduh Semua Berkas
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
 

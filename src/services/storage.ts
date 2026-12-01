@@ -162,6 +162,14 @@ interface SyncableRecord {
   status?: string;
 }
 
+/** Identitas petugas yang sedang login, dipakai sebagai aktor jejak audit. */
+export interface OfficerActor {
+  name: string;
+  nip?: string;
+  position?: string;
+  role?: string;
+}
+
 async function syncRecords(kind: RecordKind, items: SyncableRecord[]): Promise<void> {
   const rows = items.filter(Boolean).map((item) => ({
     id: item.id,
@@ -397,7 +405,8 @@ export const SiapHiStorage = {
     status: SubmissionStatus,
     officerNotes?: string,
     revisionChecklist?: string[],
-    certificateNumber?: string
+    certificateNumber?: string,
+    actor?: OfficerActor
   ): DocumentApplication | null {
     const list = this.getDocuments();
     const index = list.findIndex((d) => d.id === id);
@@ -406,6 +415,9 @@ export const SiapHiStorage = {
     const current = list[index];
     const now = new Date().toISOString().replace('T', ' ').substring(0, 16);
     const currentUser = this.getCurrentUser();
+    const actorName = actor?.name || currentUser.name;
+    const actorRole =
+      actor?.position || (currentUser.role === 'OFFICER' ? 'Petugas Verifikator' : 'Administrator');
 
     let eventTitle = 'Pembaruan Status Permohonan';
     let eventDesc = officerNotes || `Status diperbarui menjadi ${status}.`;
@@ -428,7 +440,7 @@ export const SiapHiStorage = {
       revisionChecklist: revisionChecklist || current.revisionChecklist,
       certificateNumber: certificateNumber || current.certificateNumber,
       approvedDate: status === 'APPROVED' ? now.substring(0, 10) : current.approvedDate,
-      assignedOfficer: currentUser.name,
+      assignedOfficer: actorName,
       timeline: [
         ...current.timeline,
         {
@@ -436,8 +448,8 @@ export const SiapHiStorage = {
           timestamp: now,
           title: eventTitle,
           description: eventDesc,
-          actorName: currentUser.name,
-          actorRole: currentUser.role === 'OFFICER' ? 'Petugas Verifikator' : 'Administrator',
+          actorName,
+          actorRole,
           statusAfter: status,
         },
       ],
@@ -613,7 +625,12 @@ export const SiapHiStorage = {
     this.saveConsultations(list);
     return newTicket;
   },
-  answerConsultation(id: string, answerContent: string, isPublicFaq = false): ConsultationTicket | null {
+  answerConsultation(
+    id: string,
+    answerContent: string,
+    isPublicFaq = false,
+    actor?: OfficerActor
+  ): ConsultationTicket | null {
     const list = this.getConsultations();
     const index = list.findIndex((c) => c.id === id);
     if (index === -1) return null;
@@ -625,7 +642,9 @@ export const SiapHiStorage = {
       status: 'ANSWERED',
       answerContent,
       answeredAt: now,
-      answeredBy: `${user.name} (${user.organizationName})`,
+      answeredBy: actor
+        ? `${actor.name} (${actor.position || 'Petugas Disnakerindag'})`
+        : `${user.name} (${user.organizationName})`,
       isPublicFaq,
     };
 

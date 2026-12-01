@@ -154,7 +154,12 @@ export const OfficerDashboardPage: React.FC = () => {
   const [docToDelete, setDocToDelete] = useState<DocumentApplication | null>(null);
   const [disputeToDelete, setDisputeToDelete] = useState<DisputeApplication | null>(null);
 
-  const currentUser = SiapHiStorage.getCurrentUser();
+  // Daftar petugas aktif diambil dari akun petugas resmi (tersinkron dengan data akun)
+  const officerAccounts = SiapHiStorage.getAdminAccounts().filter((acc) => acc.isActive);
+  const officerList =
+    officerAccounts.length > 0
+      ? officerAccounts.map((acc) => ({ name: acc.name, nip: acc.nip, position: acc.position }))
+      : MEDIATOR_LIST;
 
   const loadAll = () => {
     setDocuments(SiapHiStorage.getDocuments());
@@ -198,7 +203,15 @@ export const OfficerDashboardPage: React.FC = () => {
       docActionStatus,
       docNotes,
       docActionStatus === 'REVISION_REQUIRED' ? selectedRevisionItems : undefined,
-      docActionStatus === 'APPROVED' ? certificateNum : undefined
+      docActionStatus === 'APPROVED' ? certificateNum : undefined,
+      adminSession
+        ? {
+            name: adminSession.name,
+            nip: adminSession.nip,
+            position: adminSession.position,
+            role: adminSession.role,
+          }
+        : undefined
     );
 
     setSelectedDoc(null);
@@ -217,6 +230,10 @@ export const OfficerDashboardPage: React.FC = () => {
     setSessionNum(disp.mediationSession ? disp.mediationSession.sessionNumber + 1 : 1);
     setSessionDate(disp.mediationSession?.scheduledDate || '2026-03-15 09:30');
     setSessionRoom(disp.mediationSession?.room || 'Ruang Mediasi 1, Kantor Disnakerindag Kab. Bangka');
+    const selfIndex = officerList.findIndex(
+      (officer) => officer.nip === adminSession?.nip || officer.name === adminSession?.name
+    );
+    setAssignedMediatorIndex(selfIndex >= 0 ? selfIndex : 0);
     setHearingNotes(disp.officerNotes || 'Kedua belah pihak wajib hadir dengan surat kuasa asli.');
     setRecommendationNumber(disp.recommendationNumber || `560/ANJ-${String(Math.floor(Math.random() * 50 + 1)).padStart(2, '0')}/DISNAKERINDAG/2026`);
     setRecommendationSummary(disp.recommendationSummary || '');
@@ -225,7 +242,7 @@ export const OfficerDashboardPage: React.FC = () => {
   const handleSaveDisputeMediation = () => {
     if (!selectedDispute) return;
 
-    const med = MEDIATOR_LIST[assignedMediatorIndex];
+    const med = officerList[assignedMediatorIndex] ?? officerList[0];
 
     const sessionObj =
       disputeActionStatus === 'SCHEDULED_MEDIATION'
@@ -266,7 +283,19 @@ export const OfficerDashboardPage: React.FC = () => {
       return;
     }
 
-    SiapHiStorage.answerConsultation(selectedConsult.id, consultAnswer, publishFaq);
+    SiapHiStorage.answerConsultation(
+      selectedConsult.id,
+      consultAnswer,
+      publishFaq,
+      adminSession
+        ? {
+            name: adminSession.name,
+            nip: adminSession.nip,
+            position: adminSession.position,
+            role: adminSession.role,
+          }
+        : undefined
+    );
     setSelectedConsult(null);
     loadAll();
     toast.success(`Jawaban konsultasi untuk ${selectedConsult.applicantName} berhasil dikirim!`);
@@ -337,10 +366,15 @@ export const OfficerDashboardPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center space-x-2">
-          <Badge variant="outline" className="text-xs font-mono border-accent text-accent py-1 px-2.5">
-            Petugas Aktif: {currentUser.name}
-          </Badge>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="text-right min-w-0">
+            <Badge variant="outline" className="text-xs font-mono border-accent text-accent py-1 px-2.5 max-w-full truncate">
+              Petugas Aktif: {adminSession?.name || 'Belum login'}
+            </Badge>
+            <p className="text-[10px] font-mono text-muted-foreground mt-1">
+              {adminSession?.position || '-'} &middot; NIP {adminSession?.nip || '-'}
+            </p>
+          </div>
           <Button variant="outline" size="sm" onClick={loadAll} className="text-xs">
             <FolderSync className="w-3.5 h-3.5 mr-1" />
             Segarkan Data
@@ -437,6 +471,7 @@ export const OfficerDashboardPage: React.FC = () => {
                       <th className="py-3 px-4 whitespace-nowrap">Layanan</th>
                       <th className="py-3 px-4 whitespace-nowrap">Perusahaan</th>
                       <th className="py-3 px-4 whitespace-nowrap">Pemohon</th>
+                      <th className="py-3 px-4 whitespace-nowrap">Petugas Verifikator</th>
                       <th className="py-3 px-4 whitespace-nowrap">Sektor / Lokasi</th>
                       <th className="py-3 px-4 whitespace-nowrap">Jumlah Pekerja</th>
                       <th className="py-3 px-4 whitespace-nowrap">Status</th>
@@ -459,6 +494,13 @@ export const OfficerDashboardPage: React.FC = () => {
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap text-muted-foreground">
                           {doc.applicantName}
+                        </td>
+                        <td className="py-3 px-4 whitespace-nowrap">
+                          {doc.assignedOfficer ? (
+                            <span className="text-foreground">{doc.assignedOfficer}</span>
+                          ) : (
+                            <span className="text-muted-foreground italic">Belum ditugaskan</span>
+                          )}
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap text-muted-foreground">
                           {doc.businessSector} (Kec. {doc.district})
@@ -920,7 +962,7 @@ export const OfficerDashboardPage: React.FC = () => {
                     <SelectValue placeholder="Pilih Mediator" />
                   </SelectTrigger>
                   <SelectContent>
-                    {MEDIATOR_LIST.map((m, idx) => (
+                    {officerList.map((m, idx) => (
                       <SelectItem key={idx} value={String(idx)}>
                         {m.name} ({m.position})
                       </SelectItem>

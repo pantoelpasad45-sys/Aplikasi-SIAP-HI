@@ -580,7 +580,7 @@ export const AdminDashboardPage: React.FC = () => {
           <Card className="border-border">
             <CardHeader className="p-5 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <CardTitle className="font-display text-lg">Pangkalan Data Dokumen (PP, PKB, LKS Bipartit)</CardTitle>
+                <CardTitle className="font-display text-lg">{"Pangkalan Data Dokumen (PP, PKWT)"}</CardTitle>
                 <CardDescription className="text-xs">
                   Kelola, telusuri, dan arsipkan seluruh berkas ketenagakerjaan perusahaan di Kabupaten Bangka.
                 </CardDescription>

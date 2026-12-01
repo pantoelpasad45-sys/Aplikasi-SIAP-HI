@@ -25,6 +25,7 @@ import {
   Check,
   FileSpreadsheet,
   FileImage,
+  Printer,
 } from 'lucide-react';
 import {
   processLocalFiles,
@@ -32,6 +33,7 @@ import {
   getRequiredDocumentList,
 } from '@/utils/fileUploadHelper';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { ReceiptModal } from '@/components/common/ReceiptModal';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -332,6 +334,14 @@ export const ApplicantPortalPage: React.FC = () => {
     ticketNumber: string;
     type: string;
     title: string;
+    document?: DocumentApplication;
+    dispute?: DisputeApplication;
+  } | null>(null);
+
+  // Receipt (bukti tanda terima) modal state
+  const [receiptRecord, setReceiptRecord] = useState<{
+    document?: DocumentApplication;
+    dispute?: DisputeApplication;
   } | null>(null);
 
   // Revision Re-upload Modal state
@@ -475,6 +485,7 @@ export const ApplicantPortalPage: React.FC = () => {
       ticketNumber: newDoc.ticketNumber,
       type: `Pendaftaran ${newDoc.serviceCategory}`,
       title: newDoc.companyName,
+      document: newDoc,
     });
     toast.success(`Permohonan ${newDoc.serviceCategory} berhasil dikirim! Nomor Tiket: ${newDoc.ticketNumber}`);
   };
@@ -535,6 +546,7 @@ export const ApplicantPortalPage: React.FC = () => {
       ticketNumber: newDispute.ticketNumber,
       type: `Pengaduan Perselisihan ${newDispute.disputeType}`,
       title: newDispute.title,
+      dispute: newDispute,
     });
     toast.success(`Pengaduan perselisihan berhasil dicatat! Nomor Tiket: ${newDispute.ticketNumber}`);
   };
@@ -599,10 +611,7 @@ export const ApplicantPortalPage: React.FC = () => {
       {/* Main Tabs */}
       <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
         <TabsList className="grid grid-cols-2 max-w-xl">
-          <TabsTrigger value="new-doc" className="text-xs">
-            <FileText className="w-3.5 h-3.5 mr-1.5" />
-            Pendaftaran PP/PKWT/PKB
-          </TabsTrigger>
+          <TabsTrigger value="new-doc" className="text-xs">{"Pendaftaran PP/Pencatatan PKWT"}</TabsTrigger>
           <TabsTrigger value="new-dispute" className="text-xs">
             <Scale className="w-3.5 h-3.5 mr-1.5" />
             Lapor Perselisihan
@@ -620,9 +629,7 @@ export const ApplicantPortalPage: React.FC = () => {
                   <Badge variant="outline" className="font-mono text-xs text-accent border-accent/40 mb-1">
                     Formulir Registrasi Ketenagakerjaan
                   </Badge>
-                  <CardTitle className="font-display text-xl sm:text-2xl">
-                    Permohonan Pendaftaran PP / PKB / LKS Bipartit
-                  </CardTitle>
+                  <CardTitle className="font-display text-xl sm:text-2xl">{"Permohonan Pendaftaran PP "}</CardTitle>
                   <CardDescription className="text-xs text-muted-foreground mt-1">
                     Layanan pendaftaran dan penerbitan Surat Keputusan Pengesahan Disnakerindag Kabupaten Bangka.
                   </CardDescription>
@@ -1235,7 +1242,7 @@ export const ApplicantPortalPage: React.FC = () => {
       {/* Success Ticket Created Modal */}
       {createdTicketInfo && (
         <Dialog open={!!createdTicketInfo} onOpenChange={() => setCreatedTicketInfo(null)}>
-          <DialogContent className="max-w-[calc(100%-2rem)] md:max-w-md text-center p-6 space-y-4">
+          <DialogContent className="max-w-[calc(100%-2rem)] md:max-w-md max-h-[90dvh] overflow-y-auto text-center p-6 space-y-4">
             <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
@@ -1255,6 +1262,21 @@ export const ApplicantPortalPage: React.FC = () => {
             <p className="text-xs text-muted-foreground leading-relaxed">
               Simpan nomor tiket ini untuk melacak perkembangan telaah berkas dan jadwal sidang klarifikasi mediasi secara real-time.
             </p>
+
+            <Button
+              variant="outline"
+              onClick={() => {
+                setReceiptRecord({
+                  document: createdTicketInfo.document,
+                  dispute: createdTicketInfo.dispute,
+                });
+                setCreatedTicketInfo(null);
+              }}
+              className="w-full text-xs border-accent/60 text-accent hover:bg-accent/10"
+            >
+              <Printer className="w-4 h-4 mr-1.5" />
+              Cetak Bukti Tanda Terima (PDF)
+            </Button>
 
             <div className="flex flex-col sm:flex-row gap-2 pt-2">
               <Button
@@ -1281,6 +1303,14 @@ export const ApplicantPortalPage: React.FC = () => {
           </DialogContent>
         </Dialog>
       )}
+
+      {/* Bukti Tanda Terima Elektronik (Cetak PDF) */}
+      <ReceiptModal
+        isOpen={!!receiptRecord}
+        onClose={() => setReceiptRecord(null)}
+        document={receiptRecord?.document}
+        dispute={receiptRecord?.dispute}
+      />
 
       {/* Revision Re-upload Modal */}
       {revisionDoc && (

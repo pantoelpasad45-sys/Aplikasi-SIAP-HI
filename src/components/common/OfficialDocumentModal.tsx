@@ -9,6 +9,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import QRCodeDataUrl from '@/components/ui/qrcodedataurl';
+import { BANGKA_LOGO_URL, BANGKA_LOGO_ALT } from '@/constants/brand';
 import type { DocumentApplication, DisputeApplication } from '@/types/siap-hi';
 import { Printer, Shield, CheckCircle2, Download, Building2, Stamp } from 'lucide-react';
 import { toast } from 'sonner';
@@ -69,9 +70,11 @@ export const OfficialDocumentModal: React.FC<OfficialDocumentModalProps> = ({
           {/* Government Formal Header (KOP SURAT PEMKAB BANGKA) */}
           <div className="text-center pb-4 border-b-2 border-border relative">
             <div className="flex flex-col items-center">
-              <div className="w-12 h-12 rounded border-2 border-slate-800 flex items-center justify-center font-bold text-xs uppercase mb-1">
-                BANGKA
-              </div>
+              <img
+                src={BANGKA_LOGO_URL}
+                alt={BANGKA_LOGO_ALT}
+                className="h-16 md:h-20 w-auto object-contain mb-2"
+              />
               <h2 className="text-sm font-bold tracking-wider uppercase">Pemerintah Kabupaten Bangka</h2>
               <h1 className="text-base font-extrabold tracking-wide uppercase">
                 Dinas Tenaga Kerja, Perindustrian dan Perdagangan

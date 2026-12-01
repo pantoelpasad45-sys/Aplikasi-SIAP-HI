@@ -8,7 +8,12 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import QRCodeDataUrl from '@/components/ui/qrcodedataurl';
-import { SIAP_HI_LOGO_URL, SIAP_HI_LOGO_ALT } from '@/constants/brand';
+import {
+  SIAP_HI_LOGO_URL,
+  SIAP_HI_LOGO_ALT,
+  BANGKA_LOGO_URL,
+  BANGKA_LOGO_ALT,
+} from '@/constants/brand';
 import type { DocumentApplication, DisputeApplication } from '@/types/siap-hi';
 import { Printer, X, ShieldCheck } from 'lucide-react';
 
@@ -148,11 +153,11 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, doc
         <div className="p-4 md:p-6">
           <div className="print-area receipt-paper mx-auto w-full max-w-[210mm] p-6 md:p-8 border border-border rounded-md">
             {/* Kop Surat */}
-            <div className="flex items-center gap-4 pb-3 border-b-2 border-foreground/80">
+            <div className="flex items-center gap-3 md:gap-4 pb-3 border-b-2 border-foreground/80">
               <img
-                src={SIAP_HI_LOGO_URL}
-                alt={SIAP_HI_LOGO_ALT}
-                className="h-12 md:h-14 w-auto object-contain shrink-0"
+                src={BANGKA_LOGO_URL}
+                alt={BANGKA_LOGO_ALT}
+                className="h-16 md:h-20 w-auto object-contain shrink-0"
               />
               <div className="min-w-0 text-center flex-1">
                 <p className="text-[11px] md:text-xs font-semibold uppercase tracking-wide">
@@ -165,6 +170,11 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({ isOpen, onClose, doc
                   Sistem Informasi Akses Pelayanan Hubungan Industrial (SIAP-HI)
                 </p>
               </div>
+              <img
+                src={SIAP_HI_LOGO_URL}
+                alt={SIAP_HI_LOGO_ALT}
+                className="hidden md:block h-9 w-auto object-contain shrink-0"
+              />
             </div>
             <div className="h-[2px] bg-foreground/80 mt-[2px]" />
 

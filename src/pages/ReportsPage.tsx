@@ -31,6 +31,7 @@ import {
 } from 'recharts';
 import { SiapHiStorage } from '@/services/storage';
 import { useDataRefresh } from '@/hooks/use-data-refresh';
+import { BANGKA_LOGO_URL, BANGKA_LOGO_ALT } from '@/constants/brand';
 import { toast } from 'sonner';
 import type { DisputeApplication, DocumentApplication, SubmissionStatus } from '@/types/siap-hi';
 
@@ -376,6 +377,11 @@ export const ReportsPage: React.FC = () => {
       />
 
       <div className="hidden print:block text-center pb-4 border-b-2 border-border mb-6">
+        <img
+          src={BANGKA_LOGO_URL}
+          alt={BANGKA_LOGO_ALT}
+          className="h-16 w-auto object-contain mx-auto mb-2"
+        />
         <h2 className="text-xs font-bold uppercase">Pemerintah Kabupaten Bangka</h2>
         <h1 className="text-sm font-extrabold uppercase">
           Dinas Tenaga Kerja, Perindustrian dan Perdagangan

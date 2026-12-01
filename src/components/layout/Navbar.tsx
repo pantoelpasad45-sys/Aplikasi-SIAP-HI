@@ -35,7 +35,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { SiapHiStorage } from '@/services/storage';
-import { SIAP_HI_LOGO_URL, SIAP_HI_LOGO_ALT } from '@/constants/brand';
+import { BANGKA_LOGO_URL, BANGKA_LOGO_ALT } from '@/constants/brand';
 import type { UserProfile, AdminAccount } from '@/types/siap-hi';
 import { toast } from 'sonner';
 
@@ -110,11 +110,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center justify-between h-20">
           {/* Logo & System Brand */}
           <Link to="/" className="flex items-center space-x-3 group min-w-0">
-            <div className="h-11 md:h-14 aspect-[3049/1421] shrink-0 overflow-hidden rounded-md bg-white transition-transform group-hover:scale-[1.03]">
+            <div className="h-11 md:h-14 aspect-[157/220] shrink-0 overflow-hidden rounded-md bg-white p-0.5 transition-transform group-hover:scale-[1.03]">
               <img
-                src={SIAP_HI_LOGO_URL}
-                alt={SIAP_HI_LOGO_ALT}
-                className="w-full h-full object-cover"
+                src={BANGKA_LOGO_URL}
+                alt={BANGKA_LOGO_ALT}
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col min-w-0">
@@ -201,11 +201,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </SheetTrigger>
                 <SheetContent side="right" className="w-[300px] sm:w-[350px] p-0 flex flex-col bg-card">
                   <SheetHeader className="p-4 border-b border-border text-left">
-                    <div className="h-10 aspect-[3049/1421] overflow-hidden rounded bg-white mb-2">
+                    <div className="h-12 aspect-[157/220] overflow-hidden rounded bg-white p-0.5 mb-2">
                       <img
-                        src={SIAP_HI_LOGO_URL}
-                        alt={SIAP_HI_LOGO_ALT}
-                        className="w-full h-full object-cover"
+                        src={BANGKA_LOGO_URL}
+                        alt={BANGKA_LOGO_ALT}
+                        className="w-full h-full object-contain"
                       />
                     </div>
                     <SheetTitle className="font-display text-lg">SIAP-HI Bangka</SheetTitle>

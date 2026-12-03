@@ -164,7 +164,7 @@ export const LandingPage: React.FC = () => {
             <div className="mt-2 font-display text-3xl font-bold text-foreground tabular-nums">
               {docs.length}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">PP, PKB &amp; LKS Bipartit terdaftar</p>
+            <p className="text-xs text-muted-foreground mt-1">PP, PKWT terdaftar</p>
           </div>
 
           <div className="ed-card p-5 border border-border hover:border-accent/40">

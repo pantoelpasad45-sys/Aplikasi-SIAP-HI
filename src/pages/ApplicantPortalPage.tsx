@@ -350,9 +350,9 @@ export const ApplicantPortalPage: React.FC = () => {
   const [isRevisionUploading, setIsRevisionUploading] = useState(false);
   const [revisionUploadedFiles, setRevisionUploadedFiles] = useState<AttachedFile[]>([]);
 
-  // Form State: Document Registration (PP / PKB / LKS / PKWT)
+  // Form State: Document Registration (PP / PKWT)
   const [docForm, setDocForm] = useState({
-    serviceCategory: (typeParam as 'PP' | 'PKB' | 'LKS_BIPARTIT' | 'PKWT') || 'PP',
+    serviceCategory: (typeParam === 'PKWT' ? 'PKWT' : 'PP') as 'PP' | 'PKWT',
     companyName: '',
     companyAddress: '',
     companyNIB: '',
@@ -620,7 +620,7 @@ export const ApplicantPortalPage: React.FC = () => {
 
         {/* TAB 1: SUBMISSIONS LIST */}
 
-        {/* TAB 2: NEW DOCUMENT FORM (PP / PKB / LKS) */}
+        {/* TAB 2: NEW DOCUMENT FORM (PP / PKWT) */}
         <TabsContent value="new-doc" className="space-y-6">
           <Card className="max-w-4xl mx-auto">
             <CardHeader className="p-6 border-b border-border bg-muted/20">
@@ -645,7 +645,7 @@ export const ApplicantPortalPage: React.FC = () => {
                     <Label className="text-xs font-semibold">Jenis Layanan Ketenagakerjaan *</Label>
                     <Select
                       value={docForm.serviceCategory}
-                      onValueChange={(val: 'PP' | 'PKB' | 'LKS_BIPARTIT') =>
+                      onValueChange={(val: 'PP' | 'PKWT') =>
                         setDocForm({ ...docForm, serviceCategory: val })
                       }
                     >
@@ -655,8 +655,6 @@ export const ApplicantPortalPage: React.FC = () => {
                       <SelectContent>
                         <SelectItem value="PP">Peraturan Perusahaan (PP)</SelectItem>
                         <SelectItem value="PKWT">Pencatatan / Pendaftaran PKWT (PP No. 35/2021)</SelectItem>
-                        <SelectItem value="PKB">Perjanjian Kerja Bersama (PKB)</SelectItem>
-                        <SelectItem value="LKS_BIPARTIT">Pencatatan LKS Bipartit</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -928,23 +926,6 @@ export const ApplicantPortalPage: React.FC = () => {
                       />
                     </div>
                   </div>
-
-                  {docForm.serviceCategory === 'PKB' && (
-                    <div className="space-y-2 bg-secondary/40 p-4 rounded-lg border border-border">
-                      <Label className="text-xs font-semibold text-accent">
-                        Nama Serikat Pekerja / Serikat Buruh Terdaftar *
-                      </Label>
-                      <Input
-                        value={docForm.unionName}
-                        onChange={(e) => setDocForm({ ...docForm, unionName: e.target.value })}
-                        placeholder="Contoh: Serikat Pekerja Mandiri Kelapa Sawit Bangka"
-                        className="text-xs"
-                      />
-                      <p className="text-[11px] text-muted-foreground">
-                        Wajib melampirkan Nomor Bukti Pencatatan Serikat Pekerja di Disnakerindag Kab. Bangka.
-                      </p>
-                    </div>
-                  )}
                 </div>
 
                 {/* 5. File Upload Section */}

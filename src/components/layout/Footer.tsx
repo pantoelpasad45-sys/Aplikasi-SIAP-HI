@@ -44,13 +44,8 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/applicant-portal?tab=new-doc&type=PKB" className="hover:text-foreground hover:underline">
-                  Pendaftaran Perjanjian Kerja Bersama (PKB)
-                </Link>
-              </li>
-              <li>
-                <Link to="/applicant-portal?tab=new-doc&type=LKS_BIPARTIT" className="hover:text-foreground hover:underline">
-                  Pencatatan Lembaga Kerja Sama (LKS) Bipartit
+                <Link to="/applicant-portal?tab=new-doc&type=PKWT" className="hover:text-foreground hover:underline">
+                  Pencatatan Perjanjian Kerja Waktu Tertentu (PKWT)
                 </Link>
               </li>
               <li>

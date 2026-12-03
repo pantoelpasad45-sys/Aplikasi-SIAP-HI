@@ -211,7 +211,13 @@ export const LandingPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <SectionHeading
           eyebrow="Layanan Utama"
-          title="Layanan Hubungan Industrial Terpadu Kabupaten Bangka"
+          title="Informasi Persyaratan Pelayanan Hubungan Industrial Kabupaten Bangka"
+          titleNode={
+            <>
+              <span className="text-accent">Informasi Persyaratan</span>{' '}
+              Pelayanan Hubungan Industrial Kabupaten Bangka
+            </>
+          }
           description="Sesuai amanat Undang-Undang Ketenagakerjaan untuk mewujudkan iklim kerja kondusif, harmonis, dinamis, dan berkeadilan bagi pekerja maupun pengusaha."
         />
 

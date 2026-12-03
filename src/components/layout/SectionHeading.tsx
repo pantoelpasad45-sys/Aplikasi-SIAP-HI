@@ -3,7 +3,8 @@ import { cn } from '@/lib/utils';
 
 interface SectionHeadingProps {
   eyebrow?: string;
-  title: string;
+  title?: string;
+  titleNode?: React.ReactNode;
   description?: string;
   align?: 'left' | 'center';
   action?: React.ReactNode;
@@ -13,6 +14,7 @@ interface SectionHeadingProps {
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
   eyebrow,
   title,
+  titleNode,
   description,
   align = 'left',
   action,
@@ -34,7 +36,9 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           </span>
         </div>
       )}
-      <h2 className="font-display text-2xl font-bold text-foreground text-balance sm:text-3xl">{title}</h2>
+      <h2 className="font-display text-2xl font-bold text-foreground text-balance sm:text-3xl">
+        {titleNode ?? title}
+      </h2>
       {description && <p className="text-sm text-muted-foreground text-pretty">{description}</p>}
     </div>
     {action && <div className="shrink-0">{action}</div>}

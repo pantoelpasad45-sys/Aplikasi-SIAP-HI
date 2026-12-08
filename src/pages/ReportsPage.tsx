@@ -1,15 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
   Building2,
   CalendarDays,
   CalendarRange,
   Download,
+  Lock,
   MapPin,
   Printer,
   Scale,
   TrendingUp,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -100,7 +102,16 @@ const EmptyChart: React.FC<{ message: string }> = ({ message }) => (
 );
 
 export const ReportsPage: React.FC = () => {
+  const navigate = useNavigate();
+  const [adminSession] = useState(() => SiapHiStorage.getAdminSession());
   const [, setRefreshTick] = useState(0);
+
+  useEffect(() => {
+    if (!SiapHiStorage.getAdminSession()) {
+      toast.error('Akses Terbatas: Menu Laporan & Statistik hanya untuk Petugas/Admin resmi.');
+      navigate('/admin/login', { replace: true });
+    }
+  }, [navigate]);
   useDataRefresh(() => setRefreshTick((tick) => tick + 1));
 
   const docs = SiapHiStorage.getDocuments();
@@ -353,6 +364,29 @@ export const ReportsPage: React.FC = () => {
     URL.revokeObjectURL(url);
     toast.success('Rekapitulasi data resmi berhasil diekspor ke format spreadsheet (CSV).');
   };
+
+  if (!adminSession) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-16 md:py-24 text-center space-y-4">
+        <div className="w-14 h-14 mx-auto rounded-full bg-muted flex items-center justify-center">
+          <Lock className="w-6 h-6 text-muted-foreground" />
+        </div>
+        <h1 className="font-display text-xl md:text-2xl font-bold text-foreground text-balance">
+          Akses Terbatas
+        </h1>
+        <p className="text-sm text-muted-foreground text-pretty max-w-md mx-auto">
+          Menu Laporan &amp; Statistik hanya dapat diakses oleh Petugas dan Administrator Disnakerindag
+          Kabupaten Bangka yang telah login.
+        </p>
+        <Button
+          onClick={() => navigate('/admin/login')}
+          className="text-xs bg-primary text-primary-foreground font-medium"
+        >
+          Login Petugas
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 w-full print:p-0 print:m-0">

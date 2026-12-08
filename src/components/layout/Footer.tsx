@@ -118,8 +118,6 @@ export const Footer: React.FC = () => {
           <div className="flex items-center space-x-4">
             <Link to="/tracking" className="hover:underline">Cek Status Tiket</Link>
             <span>•</span>
-            <Link to="/reports" className="hover:underline">Rekapitulasi Layanan</Link>
-            <span>•</span>
             <Link to="/consultation" className="hover:underline">Pusat Bantuan</Link>
           </div>
         </div>

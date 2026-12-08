@@ -66,23 +66,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   // Nav links: Public users see only public services.
-  // 'Meja Mediasi & Telaah' is exclusively shown when logged in as administrator/officer.
+  // 'Meja Mediasi & Telaah' and 'Laporan & Statistik' are exclusively shown when logged in as administrator/officer.
   const publicLinks = [
     { label: 'Beranda', path: '/', icon: Building2 },
     { label: 'Layanan Pemohon', path: '/applicant-portal', icon: FileCheck2 },
     { label: 'Pelacakan Status', path: '/tracking', icon: Search },
     { label: 'Konsultasi & FAQ', path: '/consultation', icon: MessageSquare },
+  ];
+
+  const officerLinks = [
+    { label: 'Meja Mediasi & Telaah', path: '/officer-panel', icon: Shield },
     { label: 'Laporan & Statistik', path: '/reports', icon: BarChart3 },
   ];
 
-  const navLinks = adminSession
-    ? [
-        publicLinks[0],
-        publicLinks[1],
-        { label: 'Meja Mediasi & Telaah', path: '/officer-panel', icon: Shield },
-        ...publicLinks.slice(2),
-      ]
-    : publicLinks;
+  const navLinks = adminSession ? [...publicLinks, ...officerLinks] : publicLinks;
 
   return (
     <header className="sticky top-0 z-40 w-full bg-background/95 backdrop-blur border-b border-border transition-colors">

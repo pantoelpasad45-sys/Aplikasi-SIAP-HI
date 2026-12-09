@@ -663,20 +663,13 @@ export const SiapHiStorage = {
     const q = query.trim().toUpperCase();
     if (!q) return null;
 
+    // Public tracking is keyed strictly by registration number to prevent
+    // enumeration of applicants or dispute parties by name.
     const docs = this.getDocuments();
-    const docMatch = docs.find(
-      (d) =>
-        (d?.ticketNumber && d.ticketNumber.toUpperCase() === q) ||
-        (d?.companyName && d.companyName.toUpperCase().includes(q))
-    );
+    const docMatch = docs.find((d) => d?.ticketNumber && d.ticketNumber.toUpperCase() === q);
 
     const disputes = this.getDisputes();
-    const disputeMatch = disputes.find(
-      (d) =>
-        (d?.ticketNumber && d.ticketNumber.toUpperCase() === q) ||
-        (d?.reportingPartyName && d.reportingPartyName.toUpperCase().includes(q)) ||
-        (d?.reportedPartyName && d.reportedPartyName.toUpperCase().includes(q))
-    );
+    const disputeMatch = disputes.find((d) => d?.ticketNumber && d.ticketNumber.toUpperCase() === q);
 
     const consultations = this.getConsultations();
     const consultMatch = consultations.find((c) => c?.ticketNumber && c.ticketNumber.toUpperCase() === q);

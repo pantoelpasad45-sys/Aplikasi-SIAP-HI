@@ -77,7 +77,7 @@ export const QuickTrackerModal: React.FC<QuickTrackerModalProps> = ({
           </div>
           <DialogTitle className="font-display text-xl">Lacak Status Layanan Hubungan Industrial</DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
-            Masukkan Nomor Tiket Registrasi (contoh: REG-2026-PP-0024, DISP-2026-HI-0012, KONS-2026-0041) atau Nama Perusahaan.
+            Masukkan Nomor Tiket Registrasi (contoh: REG-2026-PP-0024, DISP-2026-HI-0012, KONS-2026-0041).
           </DialogDescription>
         </DialogHeader>
 
@@ -88,7 +88,7 @@ export const QuickTrackerModal: React.FC<QuickTrackerModalProps> = ({
               <Input
                 value={searchCode}
                 onChange={(e) => setSearchCode(e.target.value)}
-                placeholder="Masukkan Nomor Registrasi / Tiket atau Nama Perusahaan"
+                placeholder="Masukkan Nomor Registrasi / Tiket"
                 className="pl-9 text-sm"
                 autoFocus
               />
@@ -146,7 +146,7 @@ export const QuickTrackerModal: React.FC<QuickTrackerModalProps> = ({
                           onClick={() => handleOpenDetail(result.document!.ticketNumber)}
                           className="h-7 text-xs text-accent font-semibold px-2 hover:bg-muted"
                         >
-                          Lihat Histori Lengkap
+                          Lihat Progres Tahapan
                           <ArrowRight className="w-3 h-3 ml-1" />
                         </Button>
                       </div>
@@ -166,9 +166,11 @@ export const QuickTrackerModal: React.FC<QuickTrackerModalProps> = ({
                           {result.dispute.status}
                         </Badge>
                       </div>
-                      <h4 className="font-display font-bold text-sm text-foreground">{result.dispute.title}</h4>
+                      <h4 className="font-display font-bold text-sm text-foreground">
+                        Mediasi Perselisihan Hubungan Industrial
+                      </h4>
                       <p className="text-xs text-muted-foreground mt-1">
-                        Pelapor: {result.dispute.reportingPartyName} vs {result.dispute.reportedPartyName}
+                        Progres tahapan penanganan perkara tersedia pada halaman pelacakan.
                       </p>
                       {result.dispute.assignedMediator && (
                         <p className="text-xs text-accent font-medium mt-1">
@@ -183,7 +185,7 @@ export const QuickTrackerModal: React.FC<QuickTrackerModalProps> = ({
                           onClick={() => handleOpenDetail(result.dispute!.ticketNumber)}
                           className="h-7 text-xs text-accent font-semibold px-2 hover:bg-muted"
                         >
-                          Lihat Jadwal &amp; Risalah
+                          Lihat Progres Tahapan
                           <ArrowRight className="w-3 h-3 ml-1" />
                         </Button>
                       </div>

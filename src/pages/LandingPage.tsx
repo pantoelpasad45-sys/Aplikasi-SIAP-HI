@@ -134,7 +134,7 @@ export const LandingPage: React.FC = () => {
                     <Input
                       value={searchTicket}
                       onChange={(e) => setSearchTicket(e.target.value)}
-                      placeholder="Nomor Tiket / Nama Perusahaan"
+                      placeholder="Nomor Registrasi / Tiket"
                       className="pl-9 text-sm h-11"
                     />
                   </div>

@@ -367,7 +367,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <h4 className="font-display font-bold text-sm text-foreground">Pengajuan Berkas Daring</h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Pemohon mengisi formulir digital dan mengunggah berkas persyaratan (Draf PP/PKB atau Risalah Bipartit) melalui portal SIAP-HI.
+                Pemohon mengisi formulir digital dan mengunggah berkas persyaratan (Draf PP) melalui portal SIAP-HI.
               </p>
               <div className="text-[11px] font-mono text-accent pt-1">Otomatis Terbit Nomor Tiket</div>
             </div>
@@ -400,7 +400,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <h4 className="font-display font-bold text-sm text-foreground">Penerbitan Produk Hukum</h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Penerbitan Surat Keputusan Pengesahan PP/PKB bertanda tangan elektronik atau penerbitan Anjuran Tertulis Mediator Hubungan Industrial.
+                Penerbitan Surat Keputusan Pengesahan PP bertanda tangan elektronik atau penerbitan Anjuran Tertulis Mediator Hubungan Industrial.
               </p>
               <div className="text-[11px] font-mono text-accent pt-1">Dilengkapi QR Code Validasi</div>
             </div>
@@ -446,13 +446,13 @@ export const LandingPage: React.FC = () => {
               Apakah ada biaya (retribusi) dalam pengajuan layanan di SIAP-HI?
             </AccordionTrigger>
             <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
-              Seluruh proses pelayanan hubungan industrial di Disnakerindag Kabupaten Bangka, mulai dari pendaftaran PP/PKB, pencatatan LKS Bipartit, mediasi perselisihan, hingga konsultasi ketenagakerjaan diberikan secara <strong>GRATIS (Rp 0,- / Bebas Biaya)</strong> tanpa pungutan liar.
+              Seluruh proses pelayanan hubungan industrial di Disnakerindag Kabupaten Bangka, mulai dari pendaftaran PP, pencatatan PKWT, mediasi perselisihan, hingga konsultasi ketenagakerjaan diberikan secara <strong>GRATIS (Rp 0,- / Bebas Biaya)</strong> tanpa pungutan liar.
             </AccordionContent>
           </AccordionItem>
 
           <AccordionItem value="item-4">
             <AccordionTrigger className="text-left font-display font-semibold text-sm">
-              Bagaimana cara memverifikasi keaslian Surat Keputusan Pengesahan PP/PKB?
+              Bagaimana cara memverifikasi keaslian Surat Keputusan Pengesahan PP?
             </AccordionTrigger>
             <AccordionContent className="text-xs text-muted-foreground leading-relaxed">
               Setiap dokumen pengesahan resmi yang diterbitkan melalui SIAP-HI dilengkapi dengan QR Code validasi digital. Anda atau pihak perbankan/mitra usaha dapat memindai QR Code tersebut secara langsung untuk melihat rekam jejak pengesahan pada pangkalan data resmi Disnakerindag Kabupaten Bangka.

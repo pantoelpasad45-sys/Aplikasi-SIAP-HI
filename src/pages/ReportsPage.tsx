@@ -162,22 +162,21 @@ export const ReportsPage: React.FC = () => {
   }, [docs]);
 
   const districtData = useMemo(() => {
-    const map = new Map<string, { pp: number; pkb: number; disputes: number }>();
+    const map = new Map<string, { pp: number; disputes: number }>();
     const ensure = (district: string) => {
       const key = district?.trim() || 'Lainnya';
-      const entry = map.get(key) ?? { pp: 0, pkb: 0, disputes: 0 };
+      const entry = map.get(key) ?? { pp: 0, disputes: 0 };
       map.set(key, entry);
       return entry;
     };
     for (const doc of docs) {
       const entry = ensure(doc.district);
       if (doc.serviceCategory === 'PP') entry.pp += 1;
-      if (doc.serviceCategory === 'PKB') entry.pkb += 1;
     }
     for (const dispute of disputes) ensure(dispute.district).disputes += 1;
     return Array.from(map.entries())
       .map(([district, value]) => ({ district, ...value }))
-      .sort((a, b) => b.pp + b.pkb + b.disputes - (a.pp + a.pkb + a.disputes));
+      .sort((a, b) => b.pp + b.disputes - (a.pp + a.disputes));
   }, [docs, disputes]);
 
   const monthlyData = useMemo(() => {
@@ -333,9 +332,7 @@ export const ReportsPage: React.FC = () => {
 
     return [
       build('Peraturan Perusahaan (PP)', docs.filter((doc) => doc.serviceCategory === 'PP')),
-      build('Perjanjian Kerja Bersama (PKB)', docs.filter((doc) => doc.serviceCategory === 'PKB')),
       build('Perjanjian Kerja Waktu Tertentu (PKWT)', docs.filter((doc) => doc.serviceCategory === 'PKWT')),
-      build('LKS Bipartit Perusahaan', docs.filter((doc) => doc.serviceCategory === 'LKS_BIPARTIT')),
       build('Mediasi Perselisihan (PPHI)', disputes as DisputeApplication[]),
     ];
   }, [docs, disputes]);
@@ -446,11 +443,11 @@ export const ReportsPage: React.FC = () => {
           <div className="font-display text-3xl font-bold mt-2 text-foreground">
             {stats.protectedWorkers.toLocaleString('id-ID')}
           </div>
-          <p className="text-xs text-muted-foreground mt-1">Pekerja di bawah PP/PKB/PKWT terdaftar</p>
+          <p className="text-xs text-muted-foreground mt-1">Pekerja di bawah PP/PKWT terdaftar</p>
         </div>
 
         <div className="ed-card p-5 border border-border">
-          <span className="text-[11px] font-mono uppercase text-muted-foreground">Perusahaan Kepatuhan PP/PKB</span>
+          <span className="text-[11px] font-mono uppercase text-muted-foreground">Perusahaan Kepatuhan PP</span>
           <div className="font-display text-3xl font-bold mt-2 text-primary">
             {stats.compliantCompanies} Perusahaan
           </div>
@@ -661,7 +658,7 @@ export const ReportsPage: React.FC = () => {
               <span>Distribusi Sektor Industri di Kabupaten Bangka</span>
             </CardTitle>
             <CardDescription className="text-xs">
-              Proporsi perusahaan yang mendaftarkan PP/PKB/PKWT berdasarkan sektor ekonomi utama.
+              Proporsi perusahaan yang mendaftarkan PP/PKWT berdasarkan sektor ekonomi utama.
             </CardDescription>
           </CardHeader>
           <CardContent className="p-5 pt-2">
@@ -720,7 +717,6 @@ export const ReportsPage: React.FC = () => {
                     <Tooltip />
                     <Legend wrapperStyle={{ paddingTop: 8, fontSize: 11 }} />
                     <Bar dataKey="pp" name="Peraturan Perusahaan (PP)" fill="hsl(var(--chart-1))" radius={[3, 3, 0, 0]} />
-                    <Bar dataKey="pkb" name="PKB" fill="hsl(var(--chart-3))" radius={[3, 3, 0, 0]} />
                     <Bar dataKey="disputes" name="Kasus Mediasi" fill="hsl(var(--chart-2))" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>

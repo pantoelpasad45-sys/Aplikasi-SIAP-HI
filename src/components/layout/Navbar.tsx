@@ -16,6 +16,7 @@ import {
   RotateCcw,
   Lock,
   LogOut,
+  BookOpen,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -71,6 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Beranda', path: '/', icon: Building2 },
     { label: 'Layanan Pemohon', path: '/applicant-portal', icon: FileCheck2 },
     { label: 'Pelacakan Status', path: '/tracking', icon: Search },
+    { label: 'Panduan', path: '/panduan', icon: BookOpen },
     { label: 'Konsultasi & FAQ', path: '/consultation', icon: MessageSquare },
   ];
 
@@ -82,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinks = adminSession ? [...publicLinks, ...officerLinks] : publicLinks;
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-background/95 backdrop-blur border-b border-border transition-colors">
+    <header className="app-navbar sticky top-0 z-40 w-full bg-background/95 backdrop-blur border-b border-border transition-colors">
       {/* Official Government Identification Masthead */}
       <div className="bg-primary text-primary-foreground text-xs py-1.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-1">
@@ -130,7 +132,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1">
+          <nav className="hidden xl:flex items-center space-x-1">
             {navLinks.map((item) => {
               const active = location.pathname === item.path;
               return (
@@ -189,7 +191,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
 
             {/* Mobile Sheet Trigger */}
-            <div className="lg:hidden">
+            <div className="xl:hidden">
               <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="icon" aria-label="Buka Menu Navigasi" className="h-8 w-8">

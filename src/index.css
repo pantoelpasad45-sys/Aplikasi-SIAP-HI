@@ -483,4 +483,32 @@
   .no-print {
     display: none !important;
   }
+
+  /* Panduan penggunaan: cetak seluruh isi panduan dalam alur normal (multi-halaman) */
+  body:has(.guide-print) .app-navbar,
+  body:has(.guide-print) .app-footer {
+    display: none !important;
+  }
+
+  .guide-print,
+  .guide-print * {
+    visibility: visible !important;
+  }
+
+  .guide-print {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .guide-print .guide-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #d4d4d4 !important;
+    box-shadow: none !important;
+  }
 }

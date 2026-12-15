@@ -6,7 +6,7 @@ import { SIAP_HI_LOGO_URL, SIAP_HI_LOGO_ALT } from '@/constants/brand';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-card text-foreground border-t border-border mt-auto">
+    <footer className="app-footer bg-card text-foreground border-t border-border mt-auto">
       <div className="sig-masthead-rule w-full" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -116,6 +116,8 @@ export const Footer: React.FC = () => {
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-2">
           <p>© 2026 Pemerintah Kabupaten Bangka. Hak Cipta Dilindungi Undang-Undang.</p>
           <div className="flex items-center space-x-4">
+            <Link to="/panduan" className="hover:underline">Panduan Penggunaan</Link>
+            <span>•</span>
             <Link to="/tracking" className="hover:underline">Cek Status Tiket</Link>
             <span>•</span>
             <Link to="/consultation" className="hover:underline">Pusat Bantuan</Link>

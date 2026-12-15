@@ -4,6 +4,7 @@ import { ApplicantPortalPage } from './pages/ApplicantPortalPage';
 import { OfficerDashboardPage } from './pages/OfficerDashboardPage';
 import { TrackingPage } from './pages/TrackingPage';
 import { ConsultationPage } from './pages/ConsultationPage';
+import { GuidePage } from './pages/GuidePage';
 import { ReportsPage } from './pages/ReportsPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
@@ -39,6 +40,12 @@ export const routes: RouteConfig[] = [
     name: 'Pelacakan Status Berkas',
     path: '/tracking',
     element: <TrackingPage />,
+    public: true,
+  },
+  {
+    name: 'Panduan Penggunaan',
+    path: '/panduan',
+    element: <GuidePage />,
     public: true,
   },
   {

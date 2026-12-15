@@ -18,6 +18,7 @@ import {
   ChevronRight,
   Calendar,
   Sparkles,
+  BookOpen,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -404,6 +405,15 @@ export const LandingPage: React.FC = () => {
               </p>
               <div className="text-[11px] font-mono text-accent pt-1">Dilengkapi QR Code Validasi</div>
             </div>
+          </div>
+
+          <div className="flex justify-center">
+            <Button asChild variant="outline" size="sm" className="text-xs">
+              <Link to="/panduan">
+                <BookOpen className="w-4 h-4 mr-1.5" />
+                Lihat Panduan Penggunaan
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
